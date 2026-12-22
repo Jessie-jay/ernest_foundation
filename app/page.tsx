@@ -6,6 +6,7 @@ import { NewSection } from '@/components/sections/NewSection';
 import { ImpactSection } from '@/components/sections/ImpactSection';
 import { ValuesSection } from '@/components/sections/ValuesSection';
 import { AbbaSection } from '@/components/sections/AbbaSection';
+import { MediaPreviewSection } from '@/components/sections/MediaPreviewSection';
 import { TransparencySection } from '@/components/sections/TransparencySection';
 import { CTASection } from '@/components/sections/CTASection';
 
@@ -20,6 +21,7 @@ export default function Home() {
         <ImpactSection />
         <ValuesSection />
         <AbbaSection />
+        <MediaPreviewSection />
         <TransparencySection />
         <CTASection />
       </main>

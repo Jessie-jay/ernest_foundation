@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function MediaPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#F3EFE6]">
       <Header />
       {/* Offset for the fixed header */}
       <main className="pt-20">

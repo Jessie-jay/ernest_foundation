@@ -8,25 +8,22 @@ export function AbbaSection() {
       className="py-24 sm:py-32 bg-white relative overflow-hidden"
       style={{ ['--abba-pad' as string]: '8rem' }}
     >
-      {/* Two vertical lines continuing down from the Values section,
-          running the full height and ending at the bottom of this section.
-          Boxes mark where they intersect the banner's top and bottom edges. */}
-      <div className="absolute inset-0 pointer-events-none">
+      {/* Vertical lines: hidden on mobile, visible on lg+ only */}
+      <div className="absolute inset-0 pointer-events-none hidden lg:block">
         <div className="absolute top-0 bottom-0 left-[22%] w-px bg-[rgba(16,24,40,0.1)]"></div>
         <div className="absolute top-0 bottom-0 left-[76%] w-px bg-[rgba(16,24,40,0.1)]"></div>
 
-        {/* Boxes at the top edge of the banner (banner starts at the section's
-            top padding) and the bottom edge */}
+        {/* Diamond boxes at banner top/bottom edges — desktop only */}
         {['22%', '76%'].map((x) => (
           <React.Fragment key={x}>
             <div
-              className="hidden lg:block absolute w-2.5 h-2.5 border border-[rgba(16,24,40,0.25)] bg-white"
+              className="absolute w-2.5 h-2.5 border border-[rgba(16,24,40,0.25)] bg-white"
               style={{ left: x, top: 'var(--abba-pad)', transform: 'translate(-50%, -50%)' }}
-            ></div>
+            />
             <div
-              className="hidden lg:block absolute w-2.5 h-2.5 border border-[rgba(16,24,40,0.25)] bg-white"
+              className="absolute w-2.5 h-2.5 border border-[rgba(16,24,40,0.25)] bg-white"
               style={{ left: x, bottom: 'var(--abba-pad)', transform: 'translate(-50%, 50%)' }}
-            ></div>
+            />
           </React.Fragment>
         ))}
       </div>
@@ -55,9 +52,13 @@ export function AbbaSection() {
                 Abba&rsquo;s Haven is our vision for holistic care, where people are supported with compassion, guided with wisdom and given room to grow.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <DonateButton variant="primary" size="lg">
-                  Support the Vision
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <DonateButton
+                  variant="primary"
+                  size="lg"
+                  className="!bg-[#0876C9] !text-white hover:!bg-[#0664AA] !rounded-[10px] !h-14 !px-6 !text-base !font-semibold"
+                >
+                  <span className="whitespace-nowrap">Support the Vision</span>
+                  <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </DonateButton>
