@@ -34,17 +34,13 @@ export function MediaPreviewSection() {
             </div>
           </div>
 
-          {/* ── Gallery ── */}
+          {/* ── Gallery (below the fold — all images lazy) ── */}
           <div
             className="bg-[#F2F4F7] rounded-[20px] border-[6px] border-white
                        shadow-[0_8px_40px_rgba(16,24,40,0.12)] overflow-hidden p-2 order-first lg:order-last"
             style={{ aspectRatio: '4/3' }}
           >
-            {/*
-              ══ DESKTOP / TABLET (sm+): 6-image two-row masonry ══
-              Row 1: [portrait][wide-landscape][portrait] — 55% height
-              Row 2: [3 equal landscape] — 45% height
-            */}
+            {/* ══ DESKTOP / TABLET (sm+): 6-image two-row masonry ══ */}
             <div className="hidden sm:block h-full">
               {/* Row 1 */}
               <div
@@ -52,119 +48,52 @@ export function MediaPreviewSection() {
                 style={{ gridTemplateColumns: '1fr 1.5fr 1fr', height: '55%' }}
               >
                 <div className="relative overflow-hidden rounded-[11px]">
-                  <Image
-                    src="/Images/media/school-visits/image_01.png"
-                    alt="Supporting a student"
-                    fill sizes="18vw"
-                    className="object-cover"
-                    style={{ objectPosition: 'center 20%' }}
-                    priority
-                  />
+                  <Image src="/Images/media/school-visits/image_01.png" alt="Supporting a student"
+                    fill sizes="18vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 20%' }} />
                 </div>
                 <div className="relative overflow-hidden rounded-[11px]">
-                  <Image
-                    src="/Images/media/outreach/outreach_05.jpg"
-                    alt="Community outreach"
-                    fill sizes="27vw"
-                    className="object-cover"
-                    style={{ objectPosition: 'center 30%' }}
-                    priority
-                  />
+                  <Image src="/Images/media/outreach/outreach_05.jpg" alt="Community outreach"
+                    fill sizes="27vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 30%' }} />
                 </div>
                 <div className="relative overflow-hidden rounded-[11px]">
-                  <Image
-                    src="/Images/media/school-visits/image_03.png"
-                    alt="Learning together"
-                    fill sizes="18vw"
-                    className="object-cover"
-                    style={{ objectPosition: 'center 20%' }}
-                    priority
-                  />
+                  <Image src="/Images/media/school-visits/image_03.png" alt="Learning together"
+                    fill sizes="18vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 20%' }} />
                 </div>
               </div>
               {/* Row 2 */}
-              <div
-                className="grid grid-cols-3 gap-2"
-                style={{ height: 'calc(45% - 8px)' }}
-              >
+              <div className="grid grid-cols-3 gap-2" style={{ height: 'calc(45% - 8px)' }}>
                 <div className="relative overflow-hidden rounded-[11px]">
-                  <Image
-                    src="/Images/media/outreach/outreach_02.jpg"
-                    alt="Outreach support"
-                    fill sizes="18vw"
-                    className="object-cover"
-                    style={{ objectPosition: 'center 40%' }}
-                  />
+                  <Image src="/Images/media/outreach/outreach_02.jpg" alt="Outreach support"
+                    fill sizes="18vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 40%' }} />
                 </div>
                 <div className="relative overflow-hidden rounded-[11px]">
-                  <Image
-                    src="/Images/media/outreach/outreach_08.jpg"
-                    alt="Community connection"
-                    fill sizes="18vw"
-                    className="object-cover"
-                    style={{ objectPosition: 'center 25%' }}
-                  />
+                  <Image src="/Images/media/outreach/outreach_08.jpg" alt="Community connection"
+                    fill sizes="18vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 25%' }} />
                 </div>
                 <div className="relative overflow-hidden rounded-[11px]">
-                  <Image
-                    src="/Images/media/outreach/outreach_12.jpg"
-                    alt="Compassionate care"
-                    fill sizes="18vw"
-                    className="object-cover"
-                    style={{ objectPosition: 'center 25%' }}
-                  />
+                  <Image src="/Images/media/outreach/outreach_12.jpg" alt="Compassionate care"
+                    fill sizes="18vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 25%' }} />
                 </div>
               </div>
             </div>
 
-            {/*
-              ══ MOBILE (< sm): 3-image asymmetric collage ══
-              ┌───────────────┬────────────┐
-              │               │     B      │  top-right portrait
-              │  A (tall)     ├────────────┤
-              │               │     C      │  bottom-right portrait
-              └───────────────┴────────────┘
-              Col-left 58% | Col-right 42%
-            */}
+            {/* ══ MOBILE (<sm): 3-image asymmetric collage ══ */}
             <div className="sm:hidden h-full">
-              <div
-                className="grid gap-2 h-full"
-                style={{ gridTemplateColumns: '58% 1fr' }}
-              >
-                {/* A — large portrait, full height left */}
+              <div className="grid gap-2 h-full" style={{ gridTemplateColumns: '58% 1fr' }}>
+                {/* A — large portrait left */}
                 <div className="relative overflow-hidden rounded-[11px]">
-                  <Image
-                    src="/Images/media/school-visits/image_01.png"
-                    alt="Supporting a student"
-                    fill sizes="58vw"
-                    className="object-cover"
-                    style={{ objectPosition: 'center 20%' }}
-                    priority
-                  />
+                  <Image src="/Images/media/school-visits/image_01.png" alt="Supporting a student"
+                    fill sizes="58vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 20%' }} />
                 </div>
-
                 {/* Right column: two stacked */}
                 <div className="flex flex-col gap-2">
-                  {/* B — top-right */}
                   <div className="relative overflow-hidden rounded-[11px]" style={{ flex: '1 1 0' }}>
-                    <Image
-                      src="/Images/media/outreach/outreach_05.jpg"
-                      alt="Community outreach"
-                      fill sizes="42vw"
-                      className="object-cover"
-                      style={{ objectPosition: 'center 30%' }}
-                      priority
-                    />
+                    <Image src="/Images/media/outreach/outreach_05.jpg" alt="Community outreach"
+                      fill sizes="42vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 30%' }} />
                   </div>
-                  {/* C — bottom-right */}
                   <div className="relative overflow-hidden rounded-[11px]" style={{ flex: '1 1 0' }}>
-                    <Image
-                      src="/Images/media/school-visits/image_03.png"
-                      alt="Learning together"
-                      fill sizes="42vw"
-                      className="object-cover"
-                      style={{ objectPosition: 'center 20%' }}
-                    />
+                    <Image src="/Images/media/school-visits/image_03.png" alt="Learning together"
+                      fill sizes="42vw" loading="lazy" className="object-cover" style={{ objectPosition: 'center 20%' }} />
                   </div>
                 </div>
               </div>

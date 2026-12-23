@@ -65,7 +65,7 @@ export function BoardOfTrusteesSection() {
                   src={trustee.image}
                   alt={`${trustee.name}, ${trustee.role}`}
                   fill
-                  sizes="(max-width: 640px) 20vw, 192px"
+                  sizes="(max-width: 640px) 45vw, 192px"
                   className="object-cover"
                   style={{
                     objectPosition: trustee.position ?? 'center top',

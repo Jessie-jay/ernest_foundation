@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'dark' | 'light';
@@ -88,10 +89,10 @@ export function Button({
   
   if (href) {
     return (
-      <a href={href} style={combinedStyles} className={className}>
+      <Link href={href} style={combinedStyles} className={className}>
         {children}
         {icon && <span style={{ display: 'flex', alignItems: 'center' }}>{icon}</span>}
-      </a>
+      </Link>
     );
   }
   

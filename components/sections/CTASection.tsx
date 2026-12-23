@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { DonateTrigger } from '@/components/donation/DonateTrigger';
 
 const trustItems = ['CAC Registered', 'Proper Accounts', 'Independent Audits'];
@@ -52,7 +53,7 @@ export function CTASection() {
               </DonateTrigger>
 
               {/* Secondary - lighter */}
-              <a
+              <Link
                 href="/media"
                 className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-[10px] border border-white/40 text-white font-medium transition-colors hover:bg-white/10"
               >
@@ -60,7 +61,7 @@ export function CTASection() {
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-              </a>
+              </Link>
             </div>
 
             {/* Trust row - subtle */}

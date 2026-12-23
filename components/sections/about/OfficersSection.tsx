@@ -76,7 +76,7 @@ export function OfficersSection() {
                   src={officer.image}
                   alt={`${officer.name}, ${officer.role}`}
                   fill
-                  sizes="(max-width: 640px) 25vw, 192px"
+                  sizes="(max-width: 640px) 45vw, 192px"
                   className="object-cover"
                   style={{
                     objectPosition: officer.position ?? 'center top',

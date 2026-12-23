@@ -134,7 +134,6 @@ function Lightbox({
               fill
               sizes="(max-width:640px) 90vw, 85vw"
               className="object-contain"
-              priority
             />
           ) : (
             <video
@@ -143,6 +142,7 @@ function Lightbox({
               poster={(item as Extract<AnyItem, { type: 'video' }>).poster}
               controls
               playsInline
+              preload="none"
               style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '8px' }}
             />
           )}

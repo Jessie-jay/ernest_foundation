@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { DonateButton } from '@/components/donation/DonateButton';
 
 const slides = [
@@ -70,7 +71,7 @@ export function ImpactSection() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-opacity duration-700"
                   style={{ opacity: i === active ? 1 : 0 }}
-                  priority={i === 0}
+                  loading="lazy"
                 />
               ))}
             </div>
@@ -94,7 +95,7 @@ export function ImpactSection() {
               </div>
 
               {/* Learn more link */}
-              <a
+              <Link
                 href="/about"
                 className="inline-flex items-center gap-2 text-[#0876C9] font-medium hover:gap-3 transition-all"
               >
@@ -102,7 +103,7 @@ export function ImpactSection() {
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
